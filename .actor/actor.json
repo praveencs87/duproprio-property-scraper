@@ -1,0 +1,48 @@
+{
+    "actorSpecification": 1,
+    "name": "duproprio-property-scraper",
+    "title": "DuProprio Property Scraper",
+    "description": "Scrape DuProprio.com to extract commission-free real estate listings, pricing, and property details.",
+    "version": "1.0",
+    "isPublic": true,
+    "seoTitle": "DuProprio Scraper: Extract FSBO Real Estate Listings",
+    "seoDescription": "Scrape DuProprio to build datasets of For Sale By Owner (FSBO) properties in Canada, monitor real estate asking prices, and generate leads for investors.",
+    "categories": ["REAL_ESTATE", "DATA_EXTRACTION", "LEAD_GENERATION"],
+    "defaultRunOptions": {
+        "build": "latest",
+        "timeoutSecs": 3600,
+        "memoryMbytes": 4096
+    },
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "dockerfile": "../Dockerfile",
+    "minMemoryMbytes": 1024,
+    "maxMemoryMbytes": 8192,
+    "pricingModel": "PAY_PER_EVENT",
+    "pricingEvents": [
+        {
+            "eventName": "apify-actor-start",
+            "pricePerEvent": 0.00005,
+            "description": "Charged once when Actor starts"
+        },
+        {
+            "eventName": "property-extracted",
+            "pricePerEvent": 0.005,
+            "description": "Charged per real estate listing extracted"
+        }
+    ],
+    "storages": {
+        "dataset": {
+            "actorSpecification": 1,
+            "title": "Extracted DuProprio Properties",
+            "views": {
+                "overview": {
+                    "title": "Overview",
+                    "transformation": {
+                        "fields": ["title", "price", "city", "rooms", "url"]
+                    }
+                }
+            }
+        }
+    }
+}
